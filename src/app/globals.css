@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0c14;
+  --color-foreground: #e8dcc8;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-face);
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  /* Soviet palette */
+  --color-soviet-red: #cc2200;
+  --color-soviet-red-dark: #8b1a00;
+  --color-soviet-gold: #c5a228;
+  --color-soviet-cream: #f5e6c8;
+  --color-soviet-navy: #0d0f1a;
+  --color-soviet-steel: #2a2d3a;
+  --color-soviet-panel: #111320;
+  --color-soviet-border: #2a2535;
+  --color-soviet-border-accent: #3d2020;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+  50% { opacity: 0.6; box-shadow: 0 0 16px currentColor; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+body {
+  background: var(--color-soviet-navy);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* Subtle grid pattern */
+  background-image:
+    linear-gradient(rgba(197, 162, 40, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 162, 40, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* === SOVIET PANEL SYSTEM === */
+.soviet-panel {
+  background: linear-gradient(180deg, #111320 0%, #0d0f1a 100%);
+  border: 1px solid #2a2535;
+  position: relative;
+  overflow: hidden;
+}
+
+.soviet-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #cc2200, #c5a228, #cc2200, transparent);
+}
+
+/* Corner brackets decoration */
+.soviet-panel::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 1px solid rgba(197, 162, 40, 0.06);
+  pointer-events: none;
+}
+
+.soviet-panel-header {
+  padding: 10px 16px;
+  border-bottom: 1px solid #2a2535;
+  background: linear-gradient(180deg, rgba(204, 34, 0, 0.08) 0%, transparent 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.soviet-panel-header h2 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #c5a228;
+}
+
+.soviet-panel-body {
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section divider styling */
+.soviet-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.soviet-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cc2200 30%, #c5a228 50%, #cc2200 70%, transparent);
+}
+
+.soviet-divider-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #c5a228;
+  white-space: nowrap;
+  padding: 2px 12px;
+  border: 1px solid rgba(197, 162, 40, 0.2);
+  background: rgba(197, 162, 40, 0.05);
+}
+
+/* Custom scrollbar — industrial steel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0f1a;
+  border-left: 1px solid #2a2535;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3d2020, #2a2535);
+  border: 1px solid #4a2020;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #cc2200, #8b1a00);
+}
+
+/* Leaflet overrides — dark soviet theme */
+.leaflet-container {
+  background: #0a0c14 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(13, 15, 26, 0.9) !important;
+  color: #6b5f4e !important;
+  font-size: 10px !important;
+  border-top: 1px solid #2a2535 !important;
+}
+.leaflet-control-attribution a {
+  color: #c5a228 !important;
+}
+.leaflet-control-zoom a {
+  background: #111320 !important;
+  color: #c5a228 !important;
+  border-color: #2a2535 !important;
+  font-family: var(--font-mono), monospace !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #1a1530 !important;
+  color: #cc2200 !important;
+}
+
+/* Button base for Soviet style */
+.soviet-btn {
+  background: rgba(204, 34, 0, 0.1);
+  border: 1px solid rgba(204, 34, 0, 0.3);
+  color: #c5a228;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.625rem;
+  padding: 4px 8px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.soviet-btn:hover {
+  background: rgba(204, 34, 0, 0.2);
+  border-color: #cc2200;
+  color: #f5e6c8;
+}
+
+.soviet-btn-active {
+  background: rgba(204, 34, 0, 0.25);
+  border-color: #cc2200;
+  color: #cc2200;
+  box-shadow: 0 0 8px rgba(204, 34, 0, 0.2), inset 0 0 8px rgba(204, 34, 0, 0.1);
+}
+
+/* Badge/tag Soviet style */
+.soviet-badge {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.625rem;
+  padding: 2px 8px;
+  background: rgba(197, 162, 40, 0.1);
+  border: 1px solid rgba(197, 162, 40, 0.25);
+  color: #c5a228;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Data readout styling */
+.soviet-readout {
+  font-family: var(--font-mono), monospace;
+  color: #c5a228;
+  text-shadow: 0 0 6px rgba(197, 162, 40, 0.3);
+}
+
